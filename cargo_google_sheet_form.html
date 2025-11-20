@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Signup</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: white;
+      color: black;
+      padding: 1em;
+      max-width: 400px;
+      margin: auto;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    input, button {
+      font-size: 1em;
+      padding: 0.5em;
+      margin-top: 0.5em;
+      border: 1px solid black;
+      background: white;
+      color: black;
+    }
+    button {
+      cursor: pointer;
+      transition: background 0.2s ease-in-out;
+    }
+    button:hover {
+      background: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2>Keep in touch</h2>
+  <form name="submit-to-google-sheet">
+    <label for="name">Name (optional)</label>
+    <input type="text" name="name" placeholder="Your name">
+    <label for="email">Email <span style="color:red">*</span></label>
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="response" style="margin-top:1em;"></p>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzYxkXxIEBBk6q1HFrchYGNuWzL5FiZFmeic-8eZcoO3IpwhdmMxpTXg-pdjt6KnuWTMA/exec';
+    const form = document.forms['submit-to-google-sheet'];
+    const responseMessage = document.getElementById('response');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+          responseMessage.textContent = "Thanks for signing up!";
+          form.reset();
+        })
+        .catch(error => {
+          responseMessage.textContent = "Something went wrong. Try again.";
+          console.error('Error!', error.message);
+        });
+    });
+  </script>
+</body>
+</html>
